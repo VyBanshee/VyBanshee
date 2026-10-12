@@ -1,4 +1,4 @@
-![Banner](https://github.com/VyBanshee/images/blob/main/software-computer-code-1940x900_35196.jpg)
+![Banner](https://raw.githubusercontent.com/VyBanshee/images/refs/heads/main/Photos/software-computer-code-1940x900_35196.jpg)
 ---
 # 💫 About Me:
 I'm a fullstack developer, and I love Japan! My goal is to build innovative web applications, and I enjoy exploring different tech stacks to solve complex problems and create user-friendly experiences.
