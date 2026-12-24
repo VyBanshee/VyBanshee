@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VyBanshee — GitHub Profile Cards Preview</title>
+  <style>
+    :root {
+      --page-bg: #0d1117;
+      --panel-bg: #0d1117;
+      --panel-border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --btn-bg: #161b22;
+      --btn-active: #2563eb;
+    }
+    body.light {
+      --page-bg: #ffffff;
+      --panel-bg: #ffffff;
+      --panel-border: #d0d7de;
+      --text: #1f2328;
+      --muted: #656d76;
+      --btn-bg: #f6f8fa;
+      --btn-active: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .toolbar {
+      max-width: 896px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      background: var(--btn-bg);
+    }
+    .toolbar h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .toolbar span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .toggle-group {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      border: 1px solid var(--panel-border);
+      background: var(--panel-bg);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.active {
+      background: var(--btn-active);
+      border-color: var(--btn-active);
+      color: #ffffff;
+    }
+    /* GitHub README container width */
+    .readme-box {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 32px;
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      background: var(--panel-bg);
+      text-align: center;
+    }
+    .readme-box img {
+      display: inline-block;
+      vertical-align: top;
+      max-width: 100%;
+      height: auto;
+    }
+    .row {
+      margin: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .full {
+      margin: 12px 0;
+    }
+    .w100 { width: 100%; }
+    .w49 { width: 49%; }
+    .w23 { width: 23.5%; }
+    .w49 img, .w23 img { width: 100%; }
+    a { text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <h1>GitHub Profile README Preview <span>(896px width)</span></h1>
+    <div class="toggle-group">
+      <button id="btn-dark" class="active" onclick="setTheme('dark')">Dark Mode</button>
+      <button id="btn-light" onclick="setTheme('light')">Light Mode</button>
+    </div>
+  </div>
+
+  <main class="readme-box" id="readme"></main>
+
+  <script>
+    const projects = [
+      { url: 'https://github.com/VyBanshee/VyBanshee', alt: 'VyBanshee' },
+      { url: 'https://github.com/VyBanshee', alt: 'taskflow-api' },
+      { url: 'https://github.com/VyBanshee', alt: 'devpulse-cache' },
+      { url: 'https://github.com/VyBanshee', alt: 'pixel-ui-kit' }
+    ];
+    const links = [
+      { url: 'https://github.com/VyBanshee', alt: 'GitHub' },
+      { url: 'https://www.instagram.com/vyxtran_2903/', alt: 'Instagram' },
+      { url: 'https://www.linkedin.com/', alt: 'LinkedIn' },
+      { url: 'mailto:vchi3982@gmail.com', alt: 'Email' }
+    ];
+
+    function setTheme(mode) {
+      document.body.classList.toggle('light', mode === 'light');
+      document.getElementById('btn-dark').classList.toggle('active', mode === 'dark');
+      document.getElementById('btn-light').classList.toggle('active', mode === 'light');
+
+      const src = (name) => `profile/cards/${name}-${mode}.svg`;
+      document.getElementById('readme').innerHTML = `
+        <div class="full"><img class="w100" src="${src('header')}" alt="Header"></div>
+        <div class="full"><img class="w100" src="${src('about')}" alt="About"></div>
+        <div class="full"><img class="w100" src="${src('stack')}" alt="Stack"></div>
+        <div class="row">
+          <div class="w49"><img src="${src('stats')}" alt="Stats"></div>
+          <div class="w49"><img src="${src('languages')}" alt="Languages"></div>
+        </div>
+        <div class="full"><img class="w100" src="${src('streak')}" alt="Streak"></div>
+        <div class="full"><img class="w100" src="${src('projects-header')}" alt="Projects"></div>
+        <div class="row">
+          <a class="w49" href="${projects[0].url}" target="_blank"><img src="${src('project-0')}" alt="${projects[0].alt}"></a>
+          <a class="w49" href="${projects[1].url}" target="_blank"><img src="${src('project-1')}" alt="${projects[1].alt}"></a>
+        </div>
+        <div class="row">
+          <a class="w49" href="${projects[2].url}" target="_blank"><img src="${src('project-2')}" alt="${projects[2].alt}"></a>
+          <a class="w49" href="${projects[3].url}" target="_blank"><img src="${src('project-3')}" alt="${projects[3].alt}"></a>
+        </div>
+        <div class="row">
+          ${links.map((l, i) => `<a class="w23" href="${l.url}" target="_blank"><img src="${src('link-' + i)}" alt="${l.alt}"></a>`).join('')}
+        </div>
+        <div class="full"><img class="w100" src="${src('footer')}" alt="Footer"></div>
+      `;
+    }
+    setTheme('dark');
+  </script>
+</body>
+</html>

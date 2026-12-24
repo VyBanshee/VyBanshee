@@ -1,0 +1,100 @@
+{
+  "username": "Tran Chi Vy",
+  "githubLogin": "VyBanshee",
+  "headerName": "VyBanshee",
+  "role": "Full-stack developer",
+  "location": "TP.Ho Chi Minh, VietNam",
+  "photo": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "feat: building animated SVG GitHub profile cards",
+      "date": "2026-12-24"
+    },
+    {
+      "message": "docs: learning system design & distributed caching",
+      "date": "2026-12-18"
+    },
+    {
+      "message": "chore: shipped full-stack task tracker with REST API",
+      "date": "2026-11-20"
+    },
+    {
+      "message": "init: started coding journey in full-stack dev",
+      "date": "2024-01-15"
+    }
+  ],
+  "stack": [
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "Express", "icon": "express" },
+    { "name": "Python", "icon": "python" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "MongoDB", "icon": "mongodb" },
+    { "name": "Redis", "icon": "redis" },
+    { "name": "Prisma", "icon": "prisma" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Git", "icon": "git" },
+    { "name": "GitHub", "icon": "github" },
+    { "name": "Linux", "icon": "linux" }
+  ],
+  "projects": [
+    {
+      "name": "VyBanshee",
+      "url": "https://github.com/VyBanshee/VyBanshee",
+      "description": "Animated square-grid SVG profile cards built with Node.js.",
+      "language": "JavaScript",
+      "tags": ["svg", "nodejs", "automation"]
+    },
+    {
+      "name": "taskflow-api",
+      "url": "https://github.com/VyBanshee",
+      "description": "Full-stack task & sprint tracker with JWT auth and PostgreSQL.",
+      "language": "TypeScript",
+      "tags": ["react", "express", "postgres"]
+    },
+    {
+      "name": "devpulse-cache",
+      "url": "https://github.com/VyBanshee",
+      "description": "Lightweight Redis-backed rate limiter and metrics middleware.",
+      "language": "JavaScript",
+      "tags": ["nodejs", "redis", "api"]
+    },
+    {
+      "name": "pixel-ui-kit",
+      "url": "https://github.com/VyBanshee",
+      "description": "Minimalist high-contrast component primitives for web apps.",
+      "language": "TypeScript",
+      "tags": ["tailwind", "nextjs", "ui"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "sublabel": "@VyBanshee",
+      "url": "https://github.com/VyBanshee",
+      "icon": "github"
+    },
+    {
+      "label": "Instagram",
+      "sublabel": "@vyxtran_2903",
+      "url": "https://www.instagram.com/vyxtran_2903/",
+      "icon": "instagram"
+    },
+    {
+      "label": "LinkedIn",
+      "sublabel": "update later",
+      "url": "https://www.linkedin.com/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "sublabel": "vchi3982@gmail.com",
+      "url": "mailto:vchi3982@gmail.com",
+      "icon": "email"
+    }
+  ]
+}
