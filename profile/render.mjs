@@ -1006,12 +1006,13 @@ async function renderStreak(data, themeName, fontBuffers) {
 }
 
 // 7A. PROJECTS HEADER (1280x56)
-async function renderProjectsHeader(themeName, fontBuffers) {
+async function renderProjectsHeader(count, themeName, fontBuffers) {
   const theme = THEMES[themeName];
   const width = 1280;
   const height = 56;
   const title = '$ ls projects/';
-  const fontCss = await buildFontCss(fontBuffers, title + '4 repositories');
+  const countLabel = `${count} ${count === 1 ? 'repository' : 'repositories'}`;
+  const fontCss = await buildFontCss(fontBuffers, title + countLabel);
 
   const extraCss = `
     .hdr-sq { animation: hdrPulse 12s ease-in-out infinite; }
@@ -1026,7 +1027,7 @@ async function renderProjectsHeader(themeName, fontBuffers) {
     <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="8" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1"/>
     <rect class="hdr-sq" x="20" y="21" width="14" height="14" rx="3" fill="${theme.squares[4]}"/>
     <text x="46" y="33" font-size="15" font-weight="700" fill="${theme.text}">${title}</text>
-    <text x="1256" y="33" text-anchor="end" font-size="12.5" font-weight="400" fill="${theme.secondary}">4 repositories</text>
+    <text x="1256" y="33" text-anchor="end" font-size="12.5" font-weight="400" fill="${theme.secondary}">${countLabel}</text>
   `;
 
   return wrapSvg({ width, height, fontCss, extraCss, body });
@@ -1038,7 +1039,12 @@ async function renderProjectCard(project, idx, themeName, fontBuffers) {
   const width = 630;
   const height = 186;
   const tags = (project.tags || []).slice(0, 3);
-  const allText = `${project.name}${project.description}${project.language}${tags.join('')}`;
+  const rawName = project.name || '';
+  const displayName = rawName.length > 34 ? rawName.slice(0, 31) + '...' : rawName;
+  const rawDesc = project.description || '';
+  const displayDesc = rawDesc.length > 68 ? rawDesc.slice(0, 65) + '...' : rawDesc;
+  const lang = project.language || '';
+  const allText = `${displayName}${displayDesc}${lang}${tags.join('')}`;
   const fontCss = await buildFontCss(fontBuffers, allText);
 
   let tagsXml = '';
@@ -1052,6 +1058,8 @@ async function renderProjectCard(project, idx, themeName, fontBuffers) {
     tagX += tagW + 8;
   });
 
+  const langWidth = lang.length * 7.8;
+  const langDotX = Math.round(606 - langWidth - 18);
   const delay = (0.08 + idx * 0.1).toFixed(2);
   const extraCss = `
     .proj-body { animation: projIn 12s ease-in-out infinite; }
@@ -1066,10 +1074,10 @@ async function renderProjectCard(project, idx, themeName, fontBuffers) {
     <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="10" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1"/>
     <g class="proj-body" style="animation-delay:${delay}s">
       <rect x="24" y="26" width="12" height="12" rx="2.5" fill="${theme.squares[4]}"/>
-      <text x="46" y="37" font-size="17" font-weight="700" fill="${theme.text}">${escapeXml(project.name)}</text>
-      <rect x="526" y="22" width="12" height="12" rx="2.5" fill="${theme.squares[3]}"/>
-      <text x="546" y="32" font-size="12.5" font-weight="700" fill="${theme.secondary}">${escapeXml(project.language)}</text>
-      <text x="24" y="78" font-size="13.5" font-weight="400" fill="${theme.secondary}">${escapeXml(project.description)}</text>
+      <text x="46" y="37" font-size="16" font-weight="700" fill="${theme.text}">${escapeXml(displayName)}</text>
+      <rect x="${langDotX}" y="23" width="11" height="11" rx="2.5" fill="${theme.squares[3]}"/>
+      <text x="606" y="33" text-anchor="end" font-size="12.5" font-weight="700" fill="${theme.secondary}">${escapeXml(lang)}</text>
+      <text x="24" y="78" font-size="13.5" font-weight="400" fill="${theme.secondary}">${escapeXml(displayDesc)}</text>
       ${tagsXml}
     </g>
   `;
@@ -1175,6 +1183,13 @@ function buildReadme(config) {
     return `<a href="${escapeXml(p.url)}">${pictureTag(`project-${idx}`, `${p.name} - ${p.description}`, '49%')}</a>`;
   };
 
+  const projectRows = [];
+  for (let i = 0; i < projects.length; i += 2) {
+    const pair = [projLink(i)];
+    if (i + 1 < projects.length) pair.push(projLink(i + 1));
+    projectRows.push(`<p>\n${pair.join('\n')}\n</p>`);
+  }
+
   const socialLink = (idx) => {
     const l = links[idx];
     return `<a href="${escapeXml(l.url)}">${pictureTag(`link-${idx}`, `${l.label}: ${l.sublabel || l.url}`, '23%')}</a>`;
@@ -1197,20 +1212,10 @@ ${pictureTag('streak', 'GitHub contribution streak', '100%')}
 
 ${pictureTag('projects-header', 'Projects header', '100%')}
 
-<p>
-${projLink(0)}
-${projLink(1)}
-</p>
-<p>
-${projLink(2)}
-${projLink(3)}
-</p>
+${projectRows.join('\n')}
 
 <p>
-${socialLink(0)}
-${socialLink(1)}
-${socialLink(2)}
-${socialLink(3)}
+${links.map((_, i) => socialLink(i)).join('\n')}
 </p>
 
 ${pictureTag('footer', 'git push origin main - Everything up-to-date', '100%')}
@@ -1242,6 +1247,7 @@ async function main() {
   const avatarGrid = await processAvatarGrid(config.photo || 'profile/avatar.jpg');
   await fs.mkdir(CARDS_DIR, { recursive: true });
 
+  const projects = (config.projects || []).slice(0, 4);
   const outputs = {};
   for (const themeName of ['light', 'dark']) {
     outputs[`header-${themeName}.svg`] = await renderHeader(config, avatarGrid, themeName, fontBuffers);
@@ -1250,9 +1256,8 @@ async function main() {
     outputs[`stats-${themeName}.svg`] = await renderStats(data, themeName, fontBuffers);
     outputs[`languages-${themeName}.svg`] = await renderLanguages(data, themeName, fontBuffers);
     outputs[`streak-${themeName}.svg`] = await renderStreak(data, themeName, fontBuffers);
-    outputs[`projects-header-${themeName}.svg`] = await renderProjectsHeader(themeName, fontBuffers);
+    outputs[`projects-header-${themeName}.svg`] = await renderProjectsHeader(projects.length, themeName, fontBuffers);
 
-    const projects = (config.projects || []).slice(0, 4);
     for (let i = 0; i < projects.length; i++) {
       outputs[`project-${i}-${themeName}.svg`] = await renderProjectCard(projects[i], i, themeName, fontBuffers);
     }

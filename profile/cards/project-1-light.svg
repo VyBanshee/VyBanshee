@@ -39,19 +39,19 @@
     <rect x="0.5" y="0.5" width="629" height="185" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
     <g class="proj-body" style="animation-delay:0.18s">
       <rect x="24" y="26" width="12" height="12" rx="2.5" fill="#1D4ED8"/>
-      <text x="46" y="37" font-size="17" font-weight="700" fill="#0F172A">taskflow-api</text>
-      <rect x="526" y="22" width="12" height="12" rx="2.5" fill="#2563EB"/>
-      <text x="546" y="32" font-size="12.5" font-weight="700" fill="#475569">TypeScript</text>
-      <text x="24" y="78" font-size="13.5" font-weight="400" fill="#475569">Full-stack task &amp; sprint tracker with JWT auth and PostgreSQL.</text>
+      <text x="46" y="37" font-size="16" font-weight="700" fill="#0F172A">LLM-for-REST-API-Test-Generation</text>
+      <rect x="533" y="23" width="11" height="11" rx="2.5" fill="#2563EB"/>
+      <text x="606" y="33" text-anchor="end" font-size="12.5" font-weight="700" fill="#475569">Jupyter</text>
+      <text x="24" y="78" font-size="13.5" font-weight="400" fill="#475569">API test generator tool &amp; evaluation on EvoMaster benchmark APIs.</text>
       
-      <rect x="24" y="136" width="60" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-      <text x="54" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563EB">react</text>
+      <rect x="24" y="136" width="44" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <text x="46" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563EB">llm</text>
     
-      <rect x="92" y="136" width="76" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-      <text x="130" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563EB">express</text>
+      <rect x="76" y="136" width="84" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <text x="118" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563EB">rest-api</text>
     
-      <rect x="176" y="136" width="84" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-      <text x="218" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563EB">postgres</text>
+      <rect x="168" y="136" width="76" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <text x="206" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563EB">testing</text>
     
     </g>
   

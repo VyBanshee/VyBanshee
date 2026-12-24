@@ -118,10 +118,8 @@
 
   <script>
     const projects = [
-      { url: 'https://github.com/VyBanshee/VyBanshee', alt: 'VyBanshee' },
-      { url: 'https://github.com/VyBanshee', alt: 'taskflow-api' },
-      { url: 'https://github.com/VyBanshee', alt: 'devpulse-cache' },
-      { url: 'https://github.com/VyBanshee', alt: 'pixel-ui-kit' }
+      { url: 'https://github.com/VyBanshee/AI-Study-Hub', alt: 'AI-Study-Hub' },
+      { url: 'https://github.com/VyBanshee/LLM-for-REST-API-Test-Generation', alt: 'LLM-for-REST-API-Test-Generation' }
     ];
     const links = [
       { url: 'https://github.com/VyBanshee', alt: 'GitHub' },
@@ -149,10 +147,6 @@
         <div class="row">
           <a class="w49" href="${projects[0].url}" target="_blank"><img src="${src('project-0')}" alt="${projects[0].alt}"></a>
           <a class="w49" href="${projects[1].url}" target="_blank"><img src="${src('project-1')}" alt="${projects[1].alt}"></a>
-        </div>
-        <div class="row">
-          <a class="w49" href="${projects[2].url}" target="_blank"><img src="${src('project-2')}" alt="${projects[2].alt}"></a>
-          <a class="w49" href="${projects[3].url}" target="_blank"><img src="${src('project-3')}" alt="${projects[3].alt}"></a>
         </div>
         <div class="row">
           ${links.map((l, i) => `<a class="w23" href="${l.url}" target="_blank"><img src="${src('link-' + i)}" alt="${l.alt}"></a>`).join('')}

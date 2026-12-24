@@ -43,32 +43,18 @@
   ],
   "projects": [
     {
-      "name": "VyBanshee",
-      "url": "https://github.com/VyBanshee/VyBanshee",
-      "description": "Animated square-grid SVG profile cards built with Node.js.",
-      "language": "JavaScript",
-      "tags": ["svg", "nodejs", "automation"]
-    },
-    {
-      "name": "taskflow-api",
-      "url": "https://github.com/VyBanshee",
-      "description": "Full-stack task & sprint tracker with JWT auth and PostgreSQL.",
+      "name": "AI-Study-Hub",
+      "url": "https://github.com/VyBanshee/AI-Study-Hub",
+      "description": "Full-stack study platform with cloud storage, auth, and AI chatbot.",
       "language": "TypeScript",
-      "tags": ["react", "express", "postgres"]
+      "tags": ["fullstack", "ai-chatbot", "cloud"]
     },
     {
-      "name": "devpulse-cache",
-      "url": "https://github.com/VyBanshee",
-      "description": "Lightweight Redis-backed rate limiter and metrics middleware.",
-      "language": "JavaScript",
-      "tags": ["nodejs", "redis", "api"]
-    },
-    {
-      "name": "pixel-ui-kit",
-      "url": "https://github.com/VyBanshee",
-      "description": "Minimalist high-contrast component primitives for web apps.",
-      "language": "TypeScript",
-      "tags": ["tailwind", "nextjs", "ui"]
+      "name": "LLM-for-REST-API-Test-Generation",
+      "url": "https://github.com/VyBanshee/LLM-for-REST-API-Test-Generation",
+      "description": "API test generator tool & evaluation on EvoMaster benchmark APIs.",
+      "language": "Jupyter",
+      "tags": ["llm", "rest-api", "testing"]
     }
   ],
   "links": [

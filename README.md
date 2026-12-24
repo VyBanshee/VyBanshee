@@ -44,27 +44,15 @@
 </picture>
 
 <p>
-<a href="https://github.com/VyBanshee/VyBanshee"><picture>
+<a href="https://github.com/VyBanshee/AI-Study-Hub"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-0-light.svg">
-  <img alt="VyBanshee - Animated square-grid SVG profile cards built with Node.js." src="profile/cards/project-0-dark.svg" width="49%">
+  <img alt="AI-Study-Hub - Full-stack study platform with cloud storage, auth, and AI chatbot." src="profile/cards/project-0-dark.svg" width="49%">
 </picture></a>
-<a href="https://github.com/VyBanshee"><picture>
+<a href="https://github.com/VyBanshee/LLM-for-REST-API-Test-Generation"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg">
-  <img alt="taskflow-api - Full-stack task &amp; sprint tracker with JWT auth and PostgreSQL." src="profile/cards/project-1-dark.svg" width="49%">
-</picture></a>
-</p>
-<p>
-<a href="https://github.com/VyBanshee"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg">
-  <img alt="devpulse-cache - Lightweight Redis-backed rate limiter and metrics middleware." src="profile/cards/project-2-dark.svg" width="49%">
-</picture></a>
-<a href="https://github.com/VyBanshee"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg">
-  <img alt="pixel-ui-kit - Minimalist high-contrast component primitives for web apps." src="profile/cards/project-3-dark.svg" width="49%">
+  <img alt="LLM-for-REST-API-Test-Generation - API test generator tool &amp; evaluation on EvoMaster benchmark APIs." src="profile/cards/project-1-dark.svg" width="49%">
 </picture></a>
 </p>
 
